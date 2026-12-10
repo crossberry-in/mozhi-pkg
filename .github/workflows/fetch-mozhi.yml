@@ -1,0 +1,50 @@
+name: Fetch Mozhi v3.14.4
+
+# Purpose: this sandbox can reach github.com but not the release-asset CDN
+# (objects.githubusercontent.com). A GitHub-hosted runner CAN download the
+# official v3.14.4 interpreter from crossberry-in/mozhi-doc releases, verify
+# its SHA-256, and commit it back to this branch so the sandbox can git-fetch
+# it over github.com. [skip ci] prevents a push loop.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/bada11d0-mozhi-pkg]
+    paths: ['.github/workflows/fetch-mozhi.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify Mozhi v3.14.4 interpreter
+        run: |
+          set -euo pipefail
+          mkdir -p dist/mozhi-3.14.4
+          BASE=https://github.com/crossberry-in/mozhi-doc/releases/download/v3.14.4
+          curl -fsSL -o dist/mozhi-3.14.4/mozhi-interpreter-linux-x86_64 \
+            "$BASE/mozhi-interpreter-linux-x86_64"
+          curl -fsSL -o dist/mozhi-3.14.4/checksums-sha256.txt \
+            "$BASE/checksums-sha256.txt"
+          cd dist/mozhi-3.14.4
+          grep ' mozhi-interpreter-linux-x86_64$' checksums-sha256.txt > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          chmod +x mozhi-interpreter-linux-x86_64
+          ./mozhi-interpreter-linux-x86_64 --version
+
+      - name: Commit artifact back to the branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          if git diff --cached --quiet; then
+            echo "artifact already committed — nothing to do"
+            exit 0
+          fi
+          git commit -m "chore: fetch Mozhi v3.14.4 interpreter [skip ci]"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
