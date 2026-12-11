@@ -1,0 +1,2 @@
+import speed
+echo(speed.workload(1000))

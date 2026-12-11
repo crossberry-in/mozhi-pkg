@@ -1,0 +1,8 @@
+[package]
+name = "speed"
+version = "1.0.0"
+description = "Small deterministic workload and command-line timing helper for Mozhi"
+main = "src/main.mz"
+type = "library"
+
+[dependencies]

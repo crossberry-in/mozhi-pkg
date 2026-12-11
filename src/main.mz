@@ -1,0 +1,8 @@
+# Deterministic scalar workload for timing the Mozhi CLI.
+# Compatible with the documented scalar/function baseline.
+
+pub fn workload(n) {
+    let square = n * n
+    let result = square + n
+    return result
+}
