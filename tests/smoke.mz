@@ -1,2 +1,7 @@
 import speed
+
 echo(speed.workload(10))
+echo(speed.loop_workload(10))
+echo(speed.call_workload(10))
+echo(speed.prime_count(10))
+echo(speed.fibonacci(10))
