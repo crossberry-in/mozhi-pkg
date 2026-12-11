@@ -1,7 +1,7 @@
 [package]
 name = "speed"
-version = "1.0.0"
-description = "Small deterministic workload and command-line timing helper for Mozhi"
+version = "1.1.0"
+description = "Repeatable Mozhi benchmarks for arithmetic, loops, calls, primes and recursion"
 main = "src/main.mz"
 type = "library"
 
