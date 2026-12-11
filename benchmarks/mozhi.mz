@@ -1,0 +1,6 @@
+import speed
+
+echo("loop=", speed.loop_workload(100000))
+echo("function_calls=", speed.call_workload(100000))
+echo("prime_count=", speed.prime_count(5000))
+echo("fibonacci=", speed.fibonacci(20))
